@@ -1,69 +1,102 @@
-import Image from "next/image";
+
+const links = [
+  {
+    name: "Official Website",
+    subtitle: "Explore Nexlevr",
+    url: "https://www.nexlevr.app/",
+    icon: "↗",
+  },
+  {
+    name: "WhatsApp Channel",
+    subtitle: "Stay connected with us",
+    url: "#",
+    icon: "◉",
+  },
+  {
+    name: "Instagram",
+    subtitle: "Follow our journey",
+    url: "#",
+    icon: "◎",
+  },
+  {
+    name: "LinkedIn",
+    subtitle: "Connect professionally",
+    url: "https://www.linkedin.com/company/nexlevr/",
+    icon: "in",
+  },
+  {
+    name: "GitHub",
+    subtitle: "Explore our projects",
+    url: "#",
+    icon: "⌘",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+    <main className="min-h-screen bg-[#090909] text-white flex items-center justify-center px-5 py-12">
+      <div className="w-full max-w-md text-center">
+
+        {/* Logo */}
+        <div className="mx-auto mb-7 flex h-24 w-24 items-center justify-center rounded-full border border-red-500/40 bg-red-500/10 shadow-[0_0_40px_rgba(239,68,68,0.12)]">
+          <span className="text-5xl font-black">
+            N<span className="text-red-500">.</span>
+          </span>
+        </div>
+
+        {/* Brand Name */}
+        <h1 className="text-4xl font-black tracking-[0.2em]">
+          NEXLEVR<span className="text-red-500">.</span>
+        </h1>
+
+        <p className="mt-3 text-xs font-semibold tracking-[0.35em] text-red-500 uppercase">
+          Build What&apos;s Next
+        </p>
+
+        <p className="mt-7 text-sm leading-7 text-gray-400">
+          Explore our world of AI, innovation and intelligent
+          business solutions. Connect with Nexlevr through
+          our official platforms.
+        </p>
+
+        {/* Social Links */}
+        <div className="mt-10 space-y-4">
+          {links.map((link) => (
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              key={link.name}
+              href={link.url}
+              target={link.url === "#" ? undefined : "_blank"}
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between rounded-2xl border border-white/10 bg-[#151515] px-5 py-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-red-500 hover:bg-red-500/10"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              <div>
+                <h2 className="font-semibold tracking-wide group-hover:text-red-400">
+                  {link.name}
+                </h2>
+                <p className="mt-1 text-xs text-gray-500">
+                  {link.subtitle}
+                </p>
+              </div>
+
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-lg text-red-500 transition group-hover:border-red-500 group-hover:bg-red-500 group-hover:text-white">
+                {link.icon}
+              </span>
+            </a>
+          ))}
+        </div>
+
+        {/* Footer */}
+        <div className="mt-12 border-t border-white/10 pt-7">
+          <p className="text-xs tracking-[0.2em] text-gray-500">
+            INNOVATION · TECHNOLOGY · FUTURE
+          </p>
+          <p className="mt-4 text-xs text-gray-600">
+            © 2026 NEXLEVR. ALL RIGHTS RESERVED.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+      </div>
+    </main>
   );
 }
+
